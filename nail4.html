@@ -1,0 +1,204 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'PingFang TC'}
+    span.s2 {font: 12.0px STIXGeneral}
+    span.s3 {font: 12.0px 'Apple Color Emoji'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="zh-TW"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;MILKTEA.LADY_ NAIL <span class="s1">質感計價工具</span>&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- <span class="s1">引入外部資源</span> - <span class="s1">使用最穩定的</span> CDN <span class="s1">節點</span> --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #E5DCD3;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #4A3B32;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-font-smoothing: antialiased;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-serif-custom {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Noto Serif TC', serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* <span class="s1">載入中狀態優化</span> */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#root:empty::before {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content: "<span class="s1">系統啟動中</span> / SYSTEM LOADING...";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #8E735B;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 0.2em;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #E5DCD3;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { useState, useMemo, useEffect } = React;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// <span class="s1">安全的圖示組件</span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const LucideIcon = ({ name, size = 16, className = "" }) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (window.lucide) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>try { window.lucide.createIcons(); } catch (e) {}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, [name]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return &lt;i data-lucide={name} style={{ width: size, height: size, display: 'inline-block' }} className={className}&gt;&lt;/i&gt;;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const App = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [style, setStyle] = useState(null);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [removal, setRemoval] = useState(null);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [extensionCount, setExtensionCount] = useState(0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [showSummary, setShowSummary] = useState(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [copied, setCopied] = useState(false);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [addOns, setAddOns] = useState({ catEye: 0, mirror: 0, french: 0, handPaint: 0 });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [discounts, setDiscounts] = useState({ bossBirthday: false, customerBirthday: false, referral: false });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const prices = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>styles: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'basic', name: '<span class="s1">單色</span>', price: 900 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'cat-eye-full', name: '<span class="s1">貓眼</span> / <span class="s1">鏡面</span>', price: 1100 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'random', name: '<span class="s1">不挑款</span>', price: 1200 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'design', name: '<span class="s1">設計款</span>', price: 1300 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>removal: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'store-redo', name: '<span class="s1">本店卸甲續作</span>', price: 200 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'other-redo', name: '<span class="s1">他店卸甲續作</span>', price: 300 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'only-removal', name: '<span class="s1">純卸甲</span>', price: 400 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>addOnPrices: { catEye: 30, mirror: 30, french: 50, handPaint: 80 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>extensionPricePerFinger: 150,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>discountAmount: 100</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const selectedStyleObj = prices.styles.find(s =&gt; s.id === style);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const selectedRemovalObj = prices.removal.find(r =&gt; r.id === removal);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const addOnTotal = (addOns.catEye * 30) + (addOns.mirror * 30) + (addOns.french * 50) + (addOns.handPaint * 80);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const discountTotal = (discounts.bossBirthday ? 100 : 0) + (discounts.customerBirthday ? 100 : 0) + (discounts.referral ? 100 : 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const totalPrice = Math.max(0, (selectedStyleObj?.price || 0) + (selectedRemovalObj?.price || 0) + (extensionCount * 150) + addOnTotal - discountTotal);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const copyToClipboard = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const text = `<span class="s2">𝙼𝙸𝙻𝙺𝚃𝙴𝙰</span>.<span class="s2">𝙻𝙰𝙳𝚈</span>_ <span class="s2">𝙽𝙰𝙸𝙻</span> <span class="s1">預約明細</span>\n` +<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                             </span>`━━━━━━━━━━━━━━━━\n` +</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>(selectedStyleObj ? `<span class="s3">🍂</span> <span class="s1">款式：</span>${selectedStyleObj.name} $${selectedStyleObj.price}\n` : "") +</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>(selectedRemovalObj ? `<span class="s3">🧼</span> <span class="s1">卸甲：</span>${selectedRemovalObj.name} $${selectedRemovalObj.price}\n` : "") +</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>(extensionCount &gt; 0 ? `<span class="s3">💅</span> <span class="s1">延甲：</span>${extensionCount}<span class="s1">指</span> $${extensionCount * 150}\n` : "") +</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>(addOnTotal &gt; 0 ? `<span class="s3">✨</span> <span class="s1">加購總計：</span>$${addOnTotal}\n` : "") +</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>(discountTotal &gt; 0 ? `<span class="s3">🎁</span> <span class="s1">優惠：</span>-$${discountTotal}\n` : "") +</p>
+<p class="p1"><span class="Apple-converted-space">                             </span>`━━━━━━━━━━━━━━━━\n<span class="s3">✨</span> <span class="s1">預計總計：</span>NT$ ${totalPrice}`;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const textArea = document.createElement("textarea");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>textArea.value = text;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.body.appendChild(textArea);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>textArea.select();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.execCommand('copy');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.body.removeChild(textArea);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setCopied(true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; setCopied(false), 2000);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="min-h-screen flex flex-col items-center p-6 bg-[#E5DCD3]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="w-full max-w-md bg-[#F2EDE7] rounded-[2.5rem] shadow-2xl overflow-hidden border border-white/40"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="bg-[#8E735B] p-10 text-center text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h1 className="text-[19px] font-serif-custom tracking-[0.22em] mb-2 uppercase text-[#EBD9D9]"&gt;MILKTEA.LADY_ NAIL&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p className="text-[10px] tracking-[0.5em] opacity-50 italic"&gt;Professional Quotation Tool&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="p-8 space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h2 className="text-[12px] font-bold tracking-widest text-[#6B5A4D] mb-4 flex items-center justify-between border-b pb-2"&gt;I. <span class="s1">款式</span> &lt;LucideIcon name="heart" /&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="grid grid-cols-2 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{prices.styles.map(item =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;button key={item.id} onClick={() =&gt; setStyle(item.id)} className={`p-4 rounded-2xl border transition-all ${style === item.id ? 'bg-[#EBD9D9] border-[#A66E6E]' : 'bg-[#EAE2D9] border-transparent'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="text-[10px] font-bold"&gt;{item.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="text-sm font-black"&gt;${item.price}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;section className="bg-[#EAE2D9]/50 p-5 rounded-[2rem] space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h2 className="text-[11px] font-bold text-[#8C4A4A] flex justify-between"&gt;<span class="s1">加購項目</span> &lt;LucideIcon name="sparkles" /&gt;&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{['catEye', 'mirror', 'french', 'handPaint'].map(key =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div key={key} className="flex items-center justify-between bg-white/40 p-2 pl-4 rounded-full"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;span className="text-[11px] font-bold"&gt;{key === 'catEye' ? '<span class="s1">貓眼</span>' : key === 'mirror' ? '<span class="s1">鏡面</span>' : key === 'french' ? '<span class="s1">法式</span>' : '<span class="s1">手繪</span>'}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;button onClick={() =&gt; setAddOns(p =&gt; ({...p, [key]: Math.max(0, p[key]-1)}))} className="w-8 h-8 bg-white rounded-full shadow-sm"&gt;-&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="text-sm font-bold w-4 text-center"&gt;{addOns[key]}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;button onClick={() =&gt; setAddOns(p =&gt; ({...p, [key]: Math.min(10, p[key]+1)}))} className="w-8 h-8 bg-white rounded-full shadow-sm"&gt;+&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onClick={() =&gt; setShowSummary(true)} disabled={totalPrice === 0} className={`w-full h-20 rounded-[1.8rem] flex items-center justify-between px-8 ${totalPrice === 0 ? 'bg-[#D3C7BC]' : 'bg-[#6B5A4D] text-white'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p className="text-[9px] opacity-60 font-bold uppercase"&gt;Estimated Total&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p className="text-2xl font-bold"&gt;NT$ {totalPrice}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;LucideIcon name="chevron-right" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{showSummary &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-6 z-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="bg-[#F2EDE7] w-full max-w-xs rounded-[2.5rem] p-8 text-center relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onClick={() =&gt; setShowSummary(false)} className="absolute top-6 right-6 text-[#A66E6E]"&gt;&lt;LucideIcon name="x" size={24} /&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h3 className="text-[12px] font-bold text-[#A66E6E] tracking-widest mb-4 uppercase"&gt;<span class="s1">預約明細確認</span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-white/50 p-4 rounded-2xl text-left text-[11px] mb-6 whitespace-pre-wrap leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span><span class="s1">款式</span>: {selectedStyleObj?.name || '<span class="s1">未選</span>'}&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span><span class="s1">加購總計</span>: ${addOnTotal}&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span><span class="s1">卸甲</span>: {selectedRemovalObj?.name || '<span class="s1">無</span>'}&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span><span class="s1">延甲</span>: {extensionCount}<span class="s1">指</span>&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span><span class="s1">總計</span>: NT$ {totalPrice}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onClick={copyToClipboard} className={`w-full py-4 rounded-full font-bold text-[11px] ${copied ? 'bg-green-600 text-white' : 'bg-[#A66E6E] text-white'}`}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>{copied ? '<span class="s1">已複製內容</span>' : '<span class="s1">複製內容並關閉</span>'}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// <span class="s1">確保加載順序</span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.log("App starting...");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>root.render(&lt;App /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
